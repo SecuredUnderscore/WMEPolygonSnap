@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WME Polygon Snap
 // @namespace    https://greasyfork.org/users/wme-polygon-snap
-// @version      1.0.0
+// @version      1.0.1
 // @description  Snap to nearby polygon edges and vertices when drawing or modifying polygons in the Waze Map Editor.
 // @author       ThatVictoriaGuy (Secured_ on Discord)
 // @license      MIT
@@ -62,7 +62,7 @@
     // ╚════════════════════════════════════════════════════════════════════╝
 
     const SCRIPT_NAME = 'WME Polygon Snap';
-    const SCRIPT_VERSION = '1.0.0';
+    const SCRIPT_VERSION = '1.0.1';
 
     // ─── Internal State ──────────────────────────────────────────────────
     let enabled = ENABLED_BY_DEFAULT;
@@ -84,7 +84,8 @@
         OL = win.OpenLayers;
 
         const ready =
-            W?.map?.getWazeMap?.() &&
+            W?.map &&
+            getOLMap() &&
             W.model &&
             W.editingMediator &&
             W.selectionManager &&
