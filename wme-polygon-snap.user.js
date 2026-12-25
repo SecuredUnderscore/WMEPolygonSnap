@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WME Polygon Snap
 // @namespace    https://greasyfork.org/users/wme-polygon-snap
-// @version      1.0.1
+// @version      2026.12.25.01
 // @description  Snap to nearby polygon edges and vertices when drawing or modifying polygons in the Waze Map Editor.
 // @author       ThatVictoriaGuy (Secured_ on Discord)
 // @license      MIT
@@ -62,7 +62,7 @@
     // ╚════════════════════════════════════════════════════════════════════╝
 
     const SCRIPT_NAME = 'WME Polygon Snap';
-    const SCRIPT_VERSION = '1.0.1';
+    const SCRIPT_VERSION = '2026.12.25.01';
 
     // ─── Internal State ──────────────────────────────────────────────────
     let enabled = ENABLED_BY_DEFAULT;
@@ -371,8 +371,8 @@
             width: '36px',
             height: '36px',
             borderRadius: '50%',
-            border: '2px solid #4a90d9',
-            background: '#4a90d9',
+            border: '2px solid var(--primary_variant, #0075e3)',
+            background: 'var(--primary_variant, #0075e3)',
             color: '#fff',
             fontSize: '18px',
             cursor: 'pointer',
@@ -387,8 +387,8 @@
         btn.textContent = '🧲';
 
         function refresh() {
-            btn.style.background = enabled ? '#4a90d9' : '#fff';
-            btn.style.borderColor = enabled ? '#3a7bc8' : '#ccc';
+            btn.style.background = enabled ? 'var(--primary_variant, #0075e3)' : '#fff';
+            btn.style.borderColor = enabled ? 'var(--primary_variant, #0075e3)' : '#ccc';
             btn.style.color = enabled ? '#fff' : '#999';
             btn.title = `Polygon Snap: ${enabled ? 'ON' : 'OFF'}`;
         }
